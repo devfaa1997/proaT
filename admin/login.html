@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body class="login-page">
+    <div class="login-card">
+        <h1>Portfolio<span>.</span></h1>
+        <p>Admin Panel - Sign in to manage your portfolio</p>
+        <div class="login-error" id="loginError"></div>
+        <form id="loginForm" onsubmit="event.preventDefault();handleLogin()">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter your username" required autocomplete="username" autofocus>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-primary" id="loginBtn"><i class="fas fa-lock"></i> Sign In</button>
+            <div style="margin-top: 16px; text-align: center;">
+                <a href="#" id="resetLink" style="font-size: 0.85rem; color: var(--primary); text-decoration: none;" onclick="showReset(event)">Forgot password? Reset it</a>
+            </div>
+            <div id="resetForm" style="display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">Enter username and new password:</p>
+                <div class="form-group">
+                    <input type="text" id="resetUsername" placeholder="Username" style="margin-bottom: 8px;">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="resetPassword" placeholder="New password (min 4 chars)">
+                </div>
+                <button type="button" class="btn btn-outline" id="resetBtn" style="width:100%;" onclick="handleReset()"><i class="fas fa-key"></i> Reset Password</button>
+                <div id="resetMsg" style="margin-top: 8px; font-size: 0.85rem;"></div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const API = '../api';
+
+        // Check if accessed via file:// (won't work)
+        if (location.protocol === 'file:') {
+            document.getElementById('loginError').innerHTML = 'Cannot run from file:// protocol.<br><br>Start a PHP server first:<br><code style="font-size:0.8rem;background:#eee;padding:4px 8px;border-radius:4px;display:inline-block;margin-top:8px;">php -S localhost:8000</code><br><br>Then open <strong>http://localhost:8000/admin/</strong>';
+            document.getElementById('loginError').style.display = 'block';
+            document.getElementById('loginBtn').disabled = true;
+        }
+
+        const handleLogin = async () => {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const errorEl = document.getElementById('loginError');
+            const btn = document.getElementById('loginBtn');
+
+            if (!username || !password) {
+                errorEl.textContent = 'Please enter username and password.';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            errorEl.style.display = 'none';
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+
+            try {
+                const res = await fetch(`${API}/login.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password }),
+                });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.error);
+                window.location.href = 'index.html#dashboard';
+            } catch (err) {
+                const msg = err.message || 'Login failed.';
+                if (msg.includes('Failed to fetch') || msg.includes('NetworkError') || msg.includes('load')) {
+                    errorEl.innerHTML = 'Cannot reach PHP server.<br><br>Make sure you are accessing via <strong>http://localhost</strong> (not file://).<br><br>Tip: Open terminal in project folder and run:<br><code style="font-size:0.8rem;background:#eee;padding:4px 8px;border-radius:4px;display:inline-block;margin-top:4px;">php -S localhost:8000</code><br><br>Then open <strong>http://localhost:8000/admin/</strong>';
+                } else if (msg.includes('Database connection failed')) {
+                    errorEl.innerHTML = 'Database not found. Run <code>php setup.php</code> or import <code>database.sql</code>.';
+                } else {
+                    errorEl.textContent = msg;
+                }
+                errorEl.style.display = 'block';
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-lock"></i> Sign In';
+            }
+        };
+
+        const showReset = (e) => {
+            e.preventDefault();
+            document.getElementById('resetForm').style.display = 'block';
+            document.getElementById('resetLink').style.display = 'none';
+            document.getElementById('resetUsername').value = document.getElementById('username').value;
+        };
+
+        const handleReset = async () => {
+            const username = document.getElementById('resetUsername').value.trim();
+            const password = document.getElementById('resetPassword').value;
+            const msgEl = document.getElementById('resetMsg');
+            const btn = document.getElementById('resetBtn');
+
+            if (!username || !password || password.length < 4) {
+                msgEl.innerHTML = '<span style="color:var(--danger)">Username and password (min 4 chars) required.</span>';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Resetting...';
+
+            try {
+                const res = await fetch(`${API}/reset-password.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password }),
+                });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.error);
+                msgEl.innerHTML = '<span style="color:var(--success)">Password reset! You can now login.</span>';
+                document.getElementById('password').value = password;
+            } catch (err) {
+                const msg = err.message || 'Reset failed.';
+                if (msg.includes('User not found')) {
+                    // First-time setup: first login creates the admin
+                    msgEl.innerHTML = '<span style="color:var(--warning)">No user found. Try logging in with your desired credentials — the first login auto-creates the admin account.</span>';
+                } else {
+                    msgEl.innerHTML = `<span style="color:var(--danger)">${msg}</span>`;
+                }
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-key"></i> Reset Password';
+            }
+        };
+
+        // Check if already logged in
+        (async () => {
+            try {
+                const res = await fetch(`${API}/check-auth.php`);
+                const data = await res.json();
+                if (data.success && data.data?.authenticated) {
+                    window.location.href = 'index.html#dashboard';
+                }
+            } catch {}
+        })();
+    </script>
+</body>
+</html>

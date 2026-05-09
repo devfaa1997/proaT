@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio — Systems Builder</title>
+    <meta name="description" content="Full-stack engineer focused on execution. Building production systems that scale.">
+    <meta property="og:title" content="Portfolio — Systems Builder">
+    <meta property="og:description" content="Full-stack engineer focused on execution. Building production systems that scale.">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-avatar" id="loadingAvatar">
+                <div class="avatar-placeholder">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <div class="loading-percent" id="loadingPercent">0%</div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-watermark">
+            <h2 class="watermark-text">SYSTEMS</h2>
+        </div>
+        <div class="hero-container">
+
+            <!-- Desktop layout -->
+            <div class="hero-desktop">
+                <div class="hero-name-block" id="heroName">
+                    <h1 class="hero-h1">Portfolio<br><span class="hero-lastname">Owner</span></h1>
+                </div>
+                <div class="hero-title-block" id="heroTitle">
+                    <p class="hero-role">Full-Stack Engineer</p>
+                </div>
+                <div class="hero-bio-block" id="heroBio">
+                    <p class="hero-bio">I focus on designing and building complete software systems — from data models and APIs to interfaces and deployment. I care about structure, scalability, and clarity. Always shipping real products and improving fast.</p>
+                </div>
+                <div class="hero-tagline" id="heroTagline">
+                    <span class="tagline-line"></span>
+                    <p class="tagline-text">Systems over spectacle</p>
+                </div>
+                <a href="#work" class="hero-cta" id="heroCta">
+                    <span class="cta-label">View Work</span>
+                    <span class="cta-line"></span>
+                </a>
+            </div>
+
+            <!-- Mobile layout -->
+            <div class="hero-mobile">
+                <div class="hero-mobile-top" id="mobileName">
+                    <h1 class="hero-h1">Portfolio<br><span class="hero-lastname">Owner</span></h1>
+                    <p class="hero-role-mobile">Full-Stack Engineer</p>
+                </div>
+                <div class="hero-mobile-bottom" id="mobileBio">
+                    <p class="hero-bio-mobile">I focus on designing and building complete software systems — from data models and APIs to interfaces and deployment.</p>
+                </div>
+                <div class="hero-mobile-tagline" id="mobileTagline">
+                    <span class="tagline-line"></span>
+                    <p class="tagline-text">Systems over spectacle</p>
+                </div>
+                <a href="#work" class="hero-mobile-cta" id="mobileCta">
+                    <span class="cta-label">View Work</span>
+                    <span class="cta-line"></span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- What I Build Section -->
+    <section class="what-i-build" id="work">
+        <div class="build-header">
+            <h2 class="build-title">What I <br><span class="build-title-light">Build.</span></h2>
+            <p class="build-subtitle">Scroll to explore the stack.</p>
+        </div>
+
+        <!-- Desktop: horizontal scroll -->
+        <div class="build-desktop">
+            <div class="build-track" id="buildTrack">
+                <!-- Cards injected by JS -->
+            </div>
+        </div>
+
+        <!-- Mobile: sticky stack -->
+        <div class="build-mobile" id="buildMobile">
+            <!-- Cards injected by JS -->
+        </div>
+    </section>
+
+    <!-- Bottom Toolbar -->
+    <div class="bottom-toolbar" id="bottomToolbar">
+        <div class="toolbar-inner" id="toolbarInner">
+            <!-- Social/contact icons injected by JS -->
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

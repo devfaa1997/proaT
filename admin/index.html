@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">Portfolio<span>.</span></div>
+        <nav class="sidebar-nav">
+            <a href="#" data-page="dashboard" class="active"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="#" data-page="projects"><i class="fas fa-folder"></i> Projects</a>
+            <a href="#" data-page="about"><i class="fas fa-user"></i> About Me</a>
+            <a href="#" data-page="skills"><i class="fas fa-code"></i> Skills</a>
+            <a href="#" data-page="social"><i class="fas fa-share-alt"></i> Social Links</a>
+            <a href="#" data-page="contact"><i class="fas fa-address-card"></i> Contact Info</a>
+            <a href="#" data-page="messages"><i class="fas fa-envelope"></i> Messages</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="../" target="_blank"><i class="fas fa-external-link-alt"></i> View Site</a>
+            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main">
+        <header class="header">
+            <div class="header-left">
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <i class="fas fa-user-circle"></i>
+                <span id="adminUser">Admin</span>
+            </div>
+        </header>
+
+        <div class="content" id="pageContent">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="fas fa-spinner fa-spin"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number">Loading...</div>
+                        <div class="stat-label">Loading</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div class="modal-backdrop" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="projectModalTitle">Add Project</h3>
+                <button class="modal-close-btn" onclick="closeModal('projectModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="projectForm" onsubmit="event.preventDefault();saveProject()">
+                    <input type="hidden" id="projectId">
+                    <div class="form-group">
+                        <label>Title *</label>
+                        <input type="text" id="projectTitle" required placeholder="Project title">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="projectDescription" rows="4" placeholder="Project description"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <input type="text" id="projectCategory" placeholder="e.g. Web Development">
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="projectDate">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Project Link</label>
+                        <input type="url" id="projectLink" placeholder="https://example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Image</label>
+                        <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload image (JPG, PNG, GIF, WebP)</p>
+                            <input type="file" id="fileInput" accept="image/*" onchange="uploadImage(this)">
+                        </div>
+                        <input type="hidden" id="projectImage">
+                        <img id="imagePreview" class="image-preview">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('projectModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveProject()"><i class="fas fa-save"></i> Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skill Modal -->
+    <div class="modal-backdrop" id="skillModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="skillModalTitle">Add Skill</h3>
+                <button class="modal-close-btn" onclick="closeModal('skillModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="skillForm" onsubmit="event.preventDefault();saveSkill()">
+                    <input type="hidden" id="skillId">
+                    <div class="form-group">
+                        <label>Skill Name *</label>
+                        <input type="text" id="skillName" required placeholder="e.g. React">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="skillCategory">
+                                <option value="frontend">Frontend</option>
+                                <option value="backend">Backend</option>
+                                <option value="tools">Tools</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Icon Class</label>
+                            <input type="text" id="skillIcon" value="fas fa-code" placeholder="fab fa-react">
+                        </div>
+                    </div>
+                    <p style="font-size:0.8rem;color:var(--text-muted);">Use Font Awesome classes. See <a href="https://fontawesome.com/icons" target="_blank" style="color:var(--primary)">Font Awesome</a></p>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('skillModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveSkill()"><i class="fas fa-save"></i> Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Social Modal -->
+    <div class="modal-backdrop" id="socialModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="socialModalTitle">Add Social Link</h3>
+                <button class="modal-close-btn" onclick="closeModal('socialModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="socialForm" onsubmit="event.preventDefault();saveSocial()">
+                    <input type="hidden" id="socialId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Platform *</label>
+                            <input type="text" id="socialPlatform" required placeholder="e.g. GitHub">
+                        </div>
+                        <div class="form-group">
+                            <label>URL *</label>
+                            <input type="url" id="socialUrl" required placeholder="https://github.com/username">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Icon Class</label>
+                        <input type="text" id="socialIcon" value="fab fa-github" placeholder="fab fa-github">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('socialModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveSocial()"><i class="fas fa-save"></i> Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
